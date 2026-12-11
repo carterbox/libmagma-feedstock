@@ -132,6 +132,8 @@ outputs:
           - if: win
             then: Library/bin/magma_sparse.dll
     requirements:
+      host:
+        - cuda-version ${{ cuda_compiler_version }}.*
       # Ignore run exports to implement CUDA minor version compatibility
       ignore_run_exports:
         by_name:
@@ -173,6 +175,8 @@ outputs:
         - if: win
           then: Library/bin/magma_sparse.dll
     requirements:
+      host:
+        - cuda-version ${{ cuda_compiler_version }}.*
       ignore_run_exports:
         by_name:
           - cuda-version
@@ -214,6 +218,8 @@ outputs:
             - Library/include/**
             - Library/lib/**
     requirements:
+      host:
+        - cuda-version ${{ cuda_compiler_version }}.*
       run_exports:
         - ${{ pin_subpackage('libmagma', upper_bound='x.x.x') }}
         - ${{ pin_subpackage('libmagma_sparse', upper_bound='x.x.x') }}
