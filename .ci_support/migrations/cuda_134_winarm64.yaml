@@ -31,6 +31,11 @@ __migrator:
       - 13.4
       - 13.5
   include_build: true
+  # Windows on ARM needs the VS 2026 (v145) toolchain: the CI images only ship the current
+  # ARM64 MSVC tools, not those of the VS 2022 (v143) toolset.
+  additional_zip_keys:  # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+    - c_compiler_version  # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+    - cxx_compiler_version  # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
   platform_allowlist:
     - win-arm64            # only feedstocks already building win-arm64
   commit_message: "Rebuild for CUDA 13.4 on Windows on ARM"
@@ -40,3 +45,9 @@ cuda_compiler_version:         # [win and arm64 and os.environ.get("CF_CUDA_ENAB
 
 cuda_compiler_version_min:     # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
   - 13.4                       # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+
+c_compiler_version:            # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+  - 2026                       # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+
+cxx_compiler_version:          # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
+  - 2026                       # [win and arm64 and os.environ.get("CF_CUDA_ENABLED", "False") == "True"]
