@@ -34,26 +34,6 @@ if "%cuda_compiler_version:~0,3%"=="13." (
   set CUDAFLAGS=%CUDAFLAGS% -Xfatbin -compress-mode=size
 )
 
-:: TEMPORARY DIAGNOSTICS for win-arm64 cross-compile: remove once resolved
-echo ---- DIAG: VS installs and ARM64 components ----
-vswhere.exe -all -products * -prerelease -property installationPath
-vswhere.exe -all -products * -prerelease -requires Microsoft.VisualStudio.Component.VC.14.44.17.14.ARM64 -property installationPath
-vswhere.exe -all -products * -prerelease -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 -property installationPath
-vswhere.exe -all -products * -prerelease -requires Microsoft.VisualStudio.ComponentGroup.VC.Tools.143.ARM64 -property installationPath
-echo ---- DIAG: MSVC toolset dirs ----
-for /d %%V in ("C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\*") do (
-  echo %%V
-  dir /b "%%V\bin" 2>nul
-  dir /b "%%V\bin\HostX64" 2>nul
-  dir /b "%%V\lib" 2>nul
-)
-echo ---- DIAG: environment ----
-echo VSCMD_ARG_TGT_ARCH=%VSCMD_ARG_TGT_ARCH% VSCMD_ARG_HOST_ARCH=%VSCMD_ARG_HOST_ARCH%
-echo VCToolsInstallDir=%VCToolsInstallDir%
-echo LIB=%LIB%
-where cl.exe
-echo ---- DIAG end ----
-
 :: Must set CMAKE_CXX_STANDARD=17 because CCCL from CUDA 13 has dropped C++14
 cmake %SRC_DIR% ^
   -G "Ninja" ^
